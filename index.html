@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050b16" />
+  <meta name="description" content="AEROVIBE-X — a modular adaptive aerodynamic platform. Explore the engineering layer by layer." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050b16'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%234de3ff'/%3E%3C/svg%3E" />
+  <title>AEROVIBE-X — Engineered to Move With the Air</title>
+
+  <!-- Inter font: preconnect + load -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Animated circuit-trace background -->
+  <canvas id="circuit-canvas" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Hero cursor glow -->
+  <div class="hero-glow-cursor" id="hero-glow-cursor" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" role="banner">
+    <a class="brand" href="#top" aria-label="AEROVIBE-X home">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="brand-mark__core"></span>
+      </span>
+      <span class="brand-text">AEROVIBE<span class="brand-text__x">-X</span></span>
+    </a>
+    <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+      <a href="#experience" data-nav="experience">Explore</a>
+      <a href="#components" data-nav="components">Components</a>
+      <a href="#gallery" data-nav="gallery">Gallery</a>
+      <a href="#film" data-nav="film">Film</a>
+    </nav>
+    <a class="nav-cta" href="#experience" aria-label="Explore the build">Explore the build <span aria-hidden="true">↗</span></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero" aria-label="Hero introduction">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__content">
+        <div class="eyebrow"><span class="eyebrow__dot"></span> Advanced aerodynamics · concept showcase</div>
+        <h1 class="hero__title">
+          <span class="hero__title-line">AEROVIBE</span>
+          <span class="hero__title-line hero__title-line--accent">— X</span>
+        </h1>
+        <p class="hero__tagline">Engineered to move <em>with</em> the air.</p>
+        <p class="hero__lede">
+          A compact, modular aerodynamic platform built to sense airflow, adapt its shape,
+          and turn controlled vibration into useful signal. Scroll to take it apart.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#experience" aria-label="Explore the 3D model">Explore the model <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="#film" aria-label="Watch the film">Watch the film <span aria-hidden="true">▶</span></a>
+        </div>
+        <div class="hero__meta">
+          <div><strong>08</strong><span>integrated systems</span></div>
+          <div><strong>360°</strong><span>interactive view</span></div>
+          <div><strong>01</strong><span>adaptive core</span></div>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__ring" aria-hidden="true"></div>
+        <div class="hero__ring hero__ring--2" aria-hidden="true"></div>
+        <img src="./aerovibe%20-%20x.png" alt="AEROVIBE-X product render — a sleek aerodynamic device with cyan accent lighting" class="hero__product" />
+        <span class="hero__float hero__float--1">AFLOW / 01</span>
+        <span class="hero__float hero__float--2">ADAPTIVE SHELL</span>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span> SCROLL TO EXPLORE</div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>AEROVIBE-X</span><span>◈</span><span>ADAPTIVE AERODYNAMICS</span><span>◈</span>
+        <span>CVR CONTROL</span><span>◈</span><span>SSVM ACTUATION</span><span>◈</span>
+        <span>RESONANCE HARVESTING</span><span>◈</span>
+        <!-- Duplicate set for seamless loop -->
+        <span>AEROVIBE-X</span><span>◈</span><span>ADAPTIVE AERODYNAMICS</span><span>◈</span>
+        <span>CVR CONTROL</span><span>◈</span><span>SSVM ACTUATION</span><span>◈</span>
+        <span>RESONANCE HARVESTING</span><span>◈</span>
+        <!-- Third copy for extra-wide screens -->
+        <span>AEROVIBE-X</span><span>◈</span><span>ADAPTIVE AERODYNAMICS</span><span>◈</span>
+        <span>CVR CONTROL</span><span>◈</span><span>SSVM ACTUATION</span><span>◈</span>
+        <span>RESONANCE HARVESTING</span><span>◈</span>
+      </div>
+    </div>
+
+    <!-- 3D SCROLL EXPERIENCE -->
+    <section class="experience" id="experience" aria-label="Interactive 3D product exploration">
+      <div class="experience__sticky">
+        <div class="experience__ui">
+          <div class="section-label"><span>01 /</span> INSIDE THE SYSTEM</div>
+          <h2 class="experience__title">One shell.<br /><em>Eight systems.</em></h2>
+          <p class="experience__hint" id="experience-hint">Scroll to rotate and separate the assembly.</p>
+        </div>
+
+        <div class="experience__stage" id="stage">
+          <canvas id="model-canvas" aria-label="Interactive 3D model of AEROVIBE-X"></canvas>
+          <div class="callouts" id="callouts"></div>
+          <div class="stage__corner stage__corner--tl" aria-hidden="true"></div>
+          <div class="stage__corner stage__corner--tr" aria-hidden="true"></div>
+          <div class="stage__corner stage__corner--bl" aria-hidden="true"></div>
+          <div class="stage__corner stage__corner--br" aria-hidden="true"></div>
+        </div>
+
+        <div class="experience__progress" aria-label="Scroll progress indicator">
+          <div class="experience__progress-label"><span id="phase-label">ASSEMBLED</span><span id="phase-percent">00%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="experience__progress-steps" aria-hidden="true">
+            <span>ROTATE</span><span>SEPARATE</span><span>INSPECT</span><span>REBUILD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPONENTS -->
+    <section class="components section" id="components" aria-label="Component breakdown">
+      <div class="section-head">
+        <div class="section-label"><span>02 /</span> THE BUILD</div>
+        <h2>Every layer has a <em>job.</em></h2>
+        <p>Eight integrated systems, designed to work as one. Hover a card to highlight its counterpart in the exploded view.</p>
+      </div>
+      <div class="component-grid" id="component-grid">
+        <article class="component-card" tabindex="0" data-part="shell" aria-label="Component 01: Aerodynamic Shell">
+          <span class="component-card__index">01</span>
+          <div class="component-card__glyph glyph-shell" aria-hidden="true"></div>
+          <h3>Aerodynamic Shell</h3>
+          <p>A smooth composite fairing that shapes the airflow and shields the internal stack.</p>
+          <span class="component-card__tag">EXTERIOR</span>
+        </article>
+        <article class="component-card" tabindex="0" data-part="intake" aria-label="Component 02: Flow Intake">
+          <span class="component-card__index">02</span>
+          <div class="component-card__glyph glyph-intake" aria-hidden="true"></div>
+          <h3>Flow Intake</h3>
+          <p>The forward mouth that captures and directs moving air into the resonance path.</p>
+          <span class="component-card__tag">AIRFLOW</span>
+        </article>
+        <article class="component-card" tabindex="0" data-part="chamber" aria-label="Component 03: Resonance Chamber">
+          <span class="component-card__index">03</span>
+          <div class="component-card__glyph glyph-chamber" aria-hidden="true"></div>
+          <h3>Resonance Chamber</h3>
+          <p>A tuned cavity where subtle pressure changes become controlled oscillation.</p>
+          <span class="component-card__tag">CORE</span>
+        </article>
+        <article class="component-card" tabindex="0" data-part="piezo" aria-label="Component 04: Piezo Array">
+          <span class="component-card__index">04</span>
+          <div class="component-card__glyph glyph-piezo" aria-hidden="true"></div>
+          <h3>Piezo Array</h3>
+          <p>A ring of transducers that converts mechanical vibration into electrical signal.</p>
+          <span class="component-card__tag">SENSING</span>
+        </article>
+        <article class="component-card" tabindex="0" data-part="cvr" aria-label="Component 05: CVR Module">
+          <span class="component-card__index">05</span>
+          <div class="component-card__glyph glyph-cvr" aria-hidden="true"></div>
+          <h3>CVR Module</h3>
+          <p>Control &amp; Vibration Regulation — tuning the response as conditions change.</p>
+          <span class="component-card__tag">CONTROL</span>
+        </article>
+        <article class="component-card" tabindex="0" data-part="ssvm" aria-label="Component 06: SSVM Ring">
+          <span class="component-card__index">06</span>
+          <div class="component-card__glyph glyph-ssvm" aria-hidden="true"></div>
+          <h3>SSVM Ring</h3>
+          <p>Smart Shape Variable Mechanism — the actuator ring that adapts the outer profile.</p>
+          <span class="component-card__tag">ACTUATION</span>
+        </article>
+        <article class="component-card" tabindex="0" data-part="power" aria-label="Component 07: Power Core">
+          <span class="component-card__index">07</span>
+          <div class="component-card__glyph glyph-power" aria-hidden="true"></div>
+          <h3>Power Core</h3>
+          <p>Storage and power management that keeps the whole system running untethered.</p>
+          <span class="component-card__tag">ENERGY</span>
+        </article>
+        <article class="component-card" tabindex="0" data-part="mesh" aria-label="Component 08: Sensor Mesh">
+          <span class="component-card__index">08</span>
+          <div class="component-card__glyph glyph-mesh" aria-hidden="true"></div>
+          <h3>Sensor Mesh</h3>
+          <p>Distributed sensing and telemetry that streams live data from the device.</p>
+          <span class="component-card__tag">TELEMETRY</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery section" id="gallery" aria-label="Visual archive of concept renders">
+      <div class="section-head">
+        <div class="section-label"><span>03 /</span> VISUAL ARCHIVE</div>
+        <h2>Look a little <em>closer.</em></h2>
+        <p>Concept renders, cross-sections and the assembled view — straight from the project folder.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-item gallery-item--wide">
+          <img src="./aerovibe-x-cross-section-assembled.png" alt="AEROVIBE-X assembled cross-section showing all eight internal systems" loading="lazy" />
+          <figcaption><span>FIG. 01</span> Assembled cross-section</figcaption>
+        </figure>
+        <figure class="gallery-item gallery-item--tall">
+          <img src="./AEROVIBE%20-%20X%20CROSS%20SECTION%20DIAGRAM%20+%20COMP.POSTER.png" alt="AEROVIBE-X cross-section diagram and components poster" loading="lazy" />
+          <figcaption><span>FIG. 02</span> Cross-section + components</figcaption>
+        </figure>
+        <figure class="gallery-item gallery-item--tall">
+          <img src="./AEROVIBE-X-poster-with-CVR-and-SSVM.png" alt="AEROVIBE-X poster showing CVR and SSVM subsystems in detail" loading="lazy" />
+          <figcaption><span>FIG. 03</span> CVR &amp; SSVM poster</figcaption>
+        </figure>
+        <figure class="gallery-item gallery-item--wide">
+          <img src="./AEROVIBE%20-%20X%20MACROCOPIC.webp" alt="AEROVIBE-X macroscopic view showing the full device assembly" loading="lazy" />
+          <figcaption><span>FIG. 04</span> Macroscopic view</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- FILM -->
+    <section class="film section" id="film" aria-label="AEROVIBE-X concept film">
+      <div class="film__head">
+        <div class="section-label"><span>04 /</span> THE FILM</div>
+        <h2>See it in <em>motion.</em></h2>
+      </div>
+      <div class="film__frame">
+        <video controls playsinline preload="metadata" poster="./aerovibe%20-%20x.png" aria-label="AEROVIBE-X concept video showing the device in motion">
+          <source src="./AEROVIBE%20VIDEO.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="outro section" aria-label="Closing statement">
+      <div class="outro__card">
+        <div class="eyebrow"><span class="eyebrow__dot"></span> END OF TRANSMISSION</div>
+        <h2>Built to adapt.<br /><em>Ready to fly.</em></h2>
+        <p>AEROVIBE-X — where structure, signal and airflow meet.</p>
+        <a class="btn btn--primary" href="#top" aria-label="Scroll back to the top of the page">Back to the top <span aria-hidden="true">↑</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scroll-to-top button -->
+  <button class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M9 14V4M9 4L4 9M9 4L14 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <footer class="site-footer" role="contentinfo">
+    <span class="brand-text">AEROVIBE<span class="brand-text__x">-X</span></span>
+    <span>Concept showcase · Interactive product experience</span>
+    <a href="#top" aria-label="Back to top">↑ TOP</a>
+  </footer>
+
+  <noscript>
+    <p style="padding:2rem;color:#fff">This experience uses JavaScript for the animated background and interactive 3D model. The product images and film are still available below.</p>
+  </noscript>
+
+  <!-- Bundled classic script: works over http(s) AND when index.html is opened
+       directly from disk (file://), where ES module imports are blocked by CORS.
+       The filename carries a build tag so browsers never reuse an older bundle.
+       Rebuild after editing js/*.js:
+       npx esbuild js/main.js --bundle --minify --format=iife --alias:three=./vendor/three.module.js --outfile=js/app.v2.js -->
+  <script src="./js/app.v2.js" defer></script>
+</body>
+</html>
